@@ -34,10 +34,19 @@
          ACCOUNT BUTTONS
     ========================== -->
 
-    <div class="account-buttons">
-        <button class="login-button" id="openLogin" type="button">Log In</button>
-        <button class="signup-button" id="openSignup">Sign Up</button>
-    </div>
+    <div class="account-buttons" id="accountButtons">
+    <button class="login-button" id="openLogin" type="button">Log In</button>
+    <button class="signup-button" id="openSignup" type="button">Sign Up</button>
+
+    <button class="profile-button" id="profileButton" type="button" style="display: none;">
+        Profile
+    </button>
+    <div class="profile-menu" id="profileMenu" style="display: none;">
+    <h3 id="profileUsername">Profile</h3>
+    <p>You are logged in to Blendons.</p>
+    <button id="logoutButton" type="button">Log Out</button>
+</div>
+</div>
 
 
     <!-- =========================
@@ -149,10 +158,9 @@
         <h2>Which one do you want to start with?</h2>
 
         <div class="start-buttons">
-            <a href="#animation" class="start-button">Animation</a>
-            <a href="#website" class="start-button">Website</a>
-        </div>
-
+    <a href="animation.html" class="start-button">Animation</a>
+    <a href="#website" class="start-button">Website</a>
+</div>
     </div>
 
 
@@ -180,11 +188,12 @@
                 id="email"
             >
 
-            <input
-                type="password"
-                placeholder="Password"
-                id="password"
-            >
+            <div class="password-container">
+    <input type="password" placeholder="Password" id="password">
+    <button type="button" class="toggle-password" id="toggleSignupPassword">
+        Show
+    </button>
+</div>
 
             <button class="create-account" id="createAccount">
                 Create Account
@@ -212,11 +221,16 @@
             id="loginEmail"
         >
 
-        <input
-            type="password"
-            placeholder="Password"
-            id="loginPassword"
-        >
+         <div class="password-container">
+    <input
+        type="password"
+        placeholder="Password"
+        id="loginPassword"
+    >
+    <button type="button" class="toggle-password" id="toggleLoginPassword">
+        Show
+    </button>
+</div>
 
         <button class="login-account" id="loginAccount">
             Log In
@@ -463,7 +477,18 @@
                     if (result.success) {
 
                         alert("🎉 Account created successfully!");
+                        document.getElementById("openLogin").style.display = "none";
+    document.getElementById("openSignup").style.display = "none";
 
+    const profileButton =
+        document.getElementById("profileButton");
+
+    profileButton.style.display = "block";
+    profileButton.textContent =
+        "👤 " + username;
+
+    document.getElementById("profileUsername").textContent =
+        username;
                         document.getElementById("username").value = "";
                         document.getElementById("email").value = "";
                         document.getElementById("password").value = "";
@@ -509,6 +534,167 @@
             closeLogin.addEventListener("click", function () {
                 loginBox.style.display = "none";
             });
+            const loginAccount =
+    document.getElementById("loginAccount");
+
+loginAccount.addEventListener("click", async function () {
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        alert("Please enter your email and password.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "https://blendons-ai.onrender.com/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (result.success) {
+
+            alert(
+                "🎉 Login successful! Welcome, " +
+                result.username
+            );
+            document.getElementById("openLogin").style.display = "none";
+document.getElementById("openSignup").style.display = "none";
+
+const profileButton =
+    document.getElementById("profileButton");
+
+profileButton.style.display = "block";
+profileButton.textContent =
+    "👤 " + result.username;
+
+            document.getElementById("loginEmail").value = "";
+            document.getElementById("loginPassword").value = "";
+
+            loginBox.style.display = "none";
+
+        } else {
+
+            alert(
+                result.message ||
+                "Could not log in."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        alert(
+            "❌ Could not connect to the Blendons server."
+        );
+
+    }
+
+});
+/* PASSWORD SHOW / HIDE */
+
+const toggleSignupPassword =
+    document.getElementById("toggleSignupPassword");
+
+const signupPassword =
+    document.getElementById("password");
+
+toggleSignupPassword.addEventListener("click", function () {
+
+    if (signupPassword.type === "password") {
+
+        signupPassword.type = "text";
+        toggleSignupPassword.textContent = "Hide";
+
+    } else {
+
+        signupPassword.type = "password";
+        toggleSignupPassword.textContent = "Show";
+
+    }
+
+});
+
+
+const toggleLoginPassword =
+    document.getElementById("toggleLoginPassword");
+
+const loginPassword =
+    document.getElementById("loginPassword");
+
+toggleLoginPassword.addEventListener("click", function () {
+
+    if (loginPassword.type === "password") {
+
+        loginPassword.type = "text";
+        toggleLoginPassword.textContent = "Hide";
+
+    } else {
+
+        loginPassword.type = "password";
+        toggleLoginPassword.textContent = "Show";
+
+    }
+
+});
+/* =========================
+   PROFILE
+========================= */
+
+const profileButton =
+    document.getElementById("profileButton");
+
+const profileMenu =
+    document.getElementById("profileMenu");
+
+profileButton.addEventListener("click", function () {
+
+    if (profileMenu.style.display === "none") {
+        profileMenu.style.display = "block";
+    } else {
+        profileMenu.style.display = "none";
+    }
+
+});
+/* =========================
+   LOG OUT
+========================= */
+
+const logoutButton =
+    document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", function () {
+
+    profileMenu.style.display = "none";
+
+    profileButton.style.display = "none";
+
+    document.getElementById("openLogin").style.display = "block";
+    document.getElementById("openSignup").style.display = "block";
+
+    alert("You have been logged out.");
+
+});
 
 
             /* =========================
