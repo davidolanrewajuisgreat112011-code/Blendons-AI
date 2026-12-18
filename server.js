@@ -104,7 +104,7 @@ app.post("/signup", async (req, res) => {
 // =========================
 
 app.post("/login", async (req, res) => {
-
+console.log("LOGIN REQUEST RECEIVED");
     try {
 
         const { email, password } = req.body;
