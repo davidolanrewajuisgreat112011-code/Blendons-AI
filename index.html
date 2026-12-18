@@ -35,7 +35,7 @@
     ========================== -->
 
     <div class="account-buttons">
-        <a href="#login" class="login-button">Log In</a>
+        <button class="login-button" id="openLogin" type="button">Log In</button>
         <button class="signup-button" id="openSignup">Sign Up</button>
     </div>
 
@@ -193,6 +193,38 @@
         </div>
 
     </div>
+
+    <!-- =========================
+     LOG IN
+========================== -->
+
+<div class="login-box" id="loginBox">
+
+    <div class="login-form">
+
+        <button class="close-login" id="closeLogin">×</button>
+
+        <h2>Log In to Blendons</h2>
+
+        <input
+            type="email"
+            placeholder="Email"
+            id="loginEmail"
+        >
+
+        <input
+            type="password"
+            placeholder="Password"
+            id="loginPassword"
+        >
+
+        <button class="login-account" id="loginAccount">
+            Log In
+        </button>
+
+    </div>
+
+</div>
 
 
     <!-- =========================
@@ -458,6 +490,25 @@
                 }
 
             });
+            
+                        const openLogin =
+                document.getElementById("openLogin");
+
+            const closeLogin =
+                document.getElementById("closeLogin");
+
+            const loginBox =
+                document.getElementById("loginBox");
+
+
+            openLogin.addEventListener("click", function () {
+                loginBox.style.display = "flex";
+            });
+
+
+            closeLogin.addEventListener("click", function () {
+                loginBox.style.display = "none";
+            });
 
 
             /* =========================
@@ -556,7 +607,7 @@
                 try {
 
                     const response =
-                        await fetch("/api/chat", {
+                        await fetch("https://blendons-ai.onrender.com/api/chat", {
 
                             method: "POST",
 
@@ -585,9 +636,13 @@
                     }
 
 
-                    aiMessage.textContent =
-                        "Blendons AI: " +
-                        data.reply;
+                aiMessage.textContent =
+    "Blendons AI: " +
+    data.reply
+        .replace(/\*\*/g, "")
+        .replace(/\*/g, "")
+        .replace(/^#+\s*/gm, "")
+        .replace(/`/g, "");
 
 
                 } catch (error) {
